@@ -10,19 +10,10 @@ Git workflow (branch, PR-to-main) is in the global and parent CLAUDE.md, not res
 
 **bouncermodels** provides pre-trained models for the bouncer R package. Minimal package (3 R files) — no data processing logic, just model loading and caching.
 
-## Development Commands
-
-```r
-devtools::load_all()
-devtools::test()
-devtools::check()
-devtools::document()
-```
-
 ## Architecture
 
 ### R Code (3 files)
-- `R/load_model.R` — All exports: `load_bouncer_model()`, `list_available_models()`, `check_model_cache()`, `clear_model_cache()`
+- `R/load_model.R`: the model loaders and cache helpers, `load_bouncer_model()`, `list_available_models()`, `check_model_cache()`, `clear_model_cache()` (`versebus.R` also exports)
 - `R/bouncermodels-package.R` — Package docs
 - `R/versebus.R` — Vendored, canonical copy is `torpverse/torp/R/versebus.R`; `test-versebus-sync.R` pins only the shared function block (`SHARED_VERSEBUS_FUNCTIONS`) to it, compared function by function, not the whole file — never hand-edit those functions, sync them from torp instead. Two constants, `VB_TRUE_SIZE_TIMEOUT_SECS` and `VB_ASSET_CONFIRMED_ABSENT`, are defined locally at the top of the file (torp keeps them in `constants_data.R`); their values must match torp's
 
